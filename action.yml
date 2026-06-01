@@ -1,0 +1,23 @@
+name: 'AI PR Reviewer'
+description: 'Automatically review pull requests using OpenAI APIs (Codex/GPT-4o) and suggest changes.'
+author: 'psw20445-commits'
+branding:
+  icon: 'code'
+  color: 'purple'
+
+inputs:
+  openai_api_key:
+    description: 'OpenAI API Key'
+    required: true
+  github_token:
+    description: 'GitHub Token for posting review comments'
+    required: true
+    default: ${{ github.token }}
+  openai_model:
+    description: 'OpenAI Model to use'
+    required: false
+    default: 'gpt-4o-mini'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
