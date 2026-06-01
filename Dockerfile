@@ -1,5 +1,8 @@
 FROM python:3.10-slim
 
+LABEL maintainer="psw20445 <psw20445@gmail.com>"
+LABEL repository="https://github.com/psw20445-commits/ai-pr-reviewer"
+
 WORKDIR /app
 
 # No heavy dependencies needed since we use urllib, 
