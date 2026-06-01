@@ -71,10 +71,10 @@ def call_openai_review(api_key, model, diff):
             response_data = json.loads(res.read().decode("utf-8"))
             return response_data["choices"][0]["message"]["content"]
     except urllib.error.HTTPError as e:
-        print(f"OpenAI API error: {e.code} - {e.read().decode('utf-8')}")
+        print(f"OpenAI API HTTP error ({e.code}): {e.reason} - {e.read().decode('utf-8')}")
         sys.exit(1)
     except Exception as e:
-        print(f"OpenAI request failed: {e}")
+        print(f"OpenAI connection or request failed: {e}")
         sys.exit(1)
 
 def main():
