@@ -113,8 +113,8 @@ def main():
     diff = get_pr_diff(diff_url, github_token)
     
     # Cap diff size to avoid hitting context limits
-    if len(diff) > 20000:
-        diff = diff[:20000] + "\n\n... [Diff truncated due to size limits] ..."
+    if len(diff) > 25000:
+        diff = diff[:25000] + "\n\n... [Diff truncated due to size limits] ..."
         
     print(f"Requesting OpenAI analysis using {model}...")
     review_comments = call_openai_review(openai_key, model, diff)
